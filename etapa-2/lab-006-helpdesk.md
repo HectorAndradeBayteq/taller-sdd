@@ -1,6 +1,6 @@
 # Laboratorio 6: HelpDesk Lite
 
-Este laboratorio recorre [SDD Devkit](https://github.com/juanca202/sdd-devkit) durante tres bloques, sobre un producto con interfaz y API en repositorios distintos. El insumo de producto es el PRD. El grupo lo convierte en especificación, diseño, historias, código y pruebas.
+Este laboratorio recorre [SDD Devkit](https://github.com/juanca202/sdd-devkit) en tres partes, sobre un producto con interfaz y API en repositorios distintos. El insumo de producto es el PRD. El grupo lo convierte en especificación, diseño, historias, código y pruebas.
 
 HelpDesk Lite es una aplicación web de demostración para incidencias de soporte interno: registrarlas, consultarlas, seguirlas con comentarios y cambios de estado, y ver cuatro indicadores de carga. El detalle, el alcance y lo que queda fuera están en [PRD-helpdesk.md](./assets/PRD-helpdesk.md). Descárgalo y úsalo como archivo de entrada del agente.
 
@@ -42,17 +42,17 @@ Panel de Powers → Add Custom Power → Import power from GitHub → pega `http
 
 ## Definition of Done
 
-Al terminar el día 8, HelpDesk Lite cumple AC-001 a AC-008 del PRD. Cada día tiene una meta propia. Lo que documenten ese día es el estado real del trabajo.
+Al terminar el laboratorio, HelpDesk Lite cumple AC-001 a AC-008 del PRD. Cada parte tiene una meta propia. Lo que documenten en cada una es el estado real del trabajo.
 
-**Día 6. Queda acordado cómo será el sistema, todavía sin programarlo.**
+**Repositorios y diseño. Queda acordado cómo será el sistema, todavía sin programarlo.**
 
 Pueden mostrar tres repositorios conectados (especificaciones, interfaz y API), un SRS que respeta el alcance del PRD, y el diseño para construir: modelo de la incidencia, límite entre interfaz y API, ciclo de vida, contrato con ejemplos de petición, respuesta y error, y pantallas revisadas. Las seis historias están en Ready. El stack y la persistencia en SQLite quedaron escritos en un ADR.
 
-**Día 7. Hay datos de ejemplo, y ya se puede crear una incidencia y encontrarla.**
+**Datos de demostración, registro y consulta. Hay datos de ejemplo, y ya se puede crear una incidencia y encontrarla.**
 
 Luis Gómez está activo, hay 30 incidencias de ejemplo y los datos siguen ahí después de reiniciar la API. Desde la interfaz se registra una incidencia válida, se rechaza una inválida con un mensaje claro, y el listado filtra, ordena y pagina de 10 en 10. Ese recorrido tiene pruebas que se pueden ejecutar. El `progress.md` de US-001, US-002 y US-003 dice qué tareas quedaron hechas.
 
-**Día 8. El recorrido completo funciona y cada criterio tiene un resultado.**
+**Detalle, estados, dashboard y verificación. El recorrido completo funciona y cada criterio tiene un resultado.**
 
 Se puede abrir el detalle, comentar y cambiar el estado solo con las transiciones del PRD. El dashboard muestra las cuatro cifras de acuerdo con los datos. Las historias que se integraron tienen sus tareas en Done. AC-001 a AC-008 tienen una prueba, un recorrido hecho o una brecha escrita.
 
@@ -71,17 +71,17 @@ Los dos repositorios de cada historia son `helpdesk-lite-web` y `helpdesk-lite-a
 | US-005 Cambiar el estado de una incidencia | US-004 | WF-003 | Las tres transiciones válidas se aplican con un clic, sin confirmación, y se ven en el detalle y en el listado. Otra transición, el mismo estado o un estado desactualizado se rechaza con un mensaje y sin cambios. La fecha de resolución se fija al resolver y se borra al reabrir. |
 | US-006 Dashboard con indicadores | US-003 y US-005 | WF-004 | Muestra el total y las cantidades por estado, al abrir y al pulsar «Actualizar». Cada indicador abre el listado filtrado, y «Total» lo abre sin filtro. Hay error con reintento. El tiempo de respuesta queda por debajo de 2 s (p95). |
 
-# Repositorios y diseño (1 h 45 min)
+# Repositorios y diseño
 
-## Paso 1. Problema, alcance y Definition of Done (10 min)
+## Paso 1. Problema, alcance y Definition of Done
 
 Lean el PRD en grupo antes de llamar a un skill. Marquen el ciclo de una incidencia (registro, consulta, seguimiento, indicadores), el fuera de alcance y la tabla AC-001 a AC-008. Esa tabla es la aceptación del producto. La Definition of Done de arriba es la del proceso.
 
-## Paso 2. Carpeta de trabajo (5 min)
+## Paso 2. Carpeta de trabajo
 
 Fuera de este repositorio, crea una carpeta vacía llamada `exercise-helpdesk` y ábrela. Copia ahí [PRD-helpdesk.md](./assets/PRD-helpdesk.md). A partir del paso siguiente, el chat del agente trabaja dentro de esa carpeta. Cuando `/arch-init` proponga el repositorio de especificaciones, usen esta carpeta como raíz.
 
-## Paso 3. Del PRD al SRS (15 min)
+## Paso 3. Del PRD al SRS
 
 `/requirement-refine` guarda el PRD tal cual y redacta un SRS. El PRD ya trae requisitos y criterios. El skill los expresa en el formato del kit. El alcance no crece: lo que la sección 4.2 deja fuera sigue fuera.
 
@@ -109,7 +109,7 @@ La solución tiene dos repositorios de aplicación más el de especificaciones. 
 - La sección de repositorios nombra `helpdesk-lite-web` y `helpdesk-lite-api`, con sus proyectos base.
 - El SRS deja la persistencia en SQLite, en la API.
 
-## Paso 4. Multirepo (25 min)
+## Paso 4. Multirepo
 
 `/arch-init` crea el repositorio de especificaciones y agrega la interfaz y la API como submódulos. Registra el rol de cada uno, deja el contexto compartido en la raíz y prepara el harness de los tres.
 
@@ -139,7 +139,7 @@ El SRS está en esta carpeta. La solución es multirepo: repositorio de especifi
 - `docs/specs/` sigue en el repositorio de especificaciones.
 - Todavía no hace falta commit. El primer commit llega cuando el grupo lo pida con `/git-commit`.
 
-## Paso 5. Seis historias (15 min)
+## Paso 5. Seis historias
 
 `/work-define` descompone el SRS. Primero propone el corte y espera confirmación. No crea las carpetas hasta que el grupo responda.
 
@@ -164,7 +164,7 @@ Si el agente ofrece casos de prueba documentados (`/test-define`), el grupo deci
 - La sección de historias derivadas del SRS apunta a esas seis.
 - Cada historia nombra `helpdesk-lite-web` y `helpdesk-lite-api`.
 
-## Paso 6. Modelo, límites, ciclo de vida y contrato (30 min)
+## Paso 6. Modelo, límites, ciclo de vida y contrato
 
 `/design-define` escribe la documentación técnica en `docs/architecture/` del repositorio de especificaciones. Un grupo de API (`API-XXX`) reúne las operaciones de las incidencias: campos, códigos de error y ejemplos de solicitud y respuesta. Las historias enlazan ese markdown. Si el grupo quiere además un archivo OpenAPI, pídanlo en el mismo llamado y enlázenlo desde el `API-XXX`.
 
@@ -196,19 +196,19 @@ Los wireframes salen en gris, dentro de la carpeta del SRS: WF-001 listado, WF-0
 - Cada operación del contrato tiene ejemplo y al menos un error comprensible.
 - Los wireframes quedaron revisados, aprobados o con el cambio pendiente escrito.
 
-## Paso 7. Decisiones y ajuste de historias (5 min)
+## Paso 7. Decisiones y ajuste de historias
 
 `/arch-manage` registra el porqué de las decisiones que el diseño fijó: stack de cada submódulo, SQLite como persistencia de la API y forma de los errores. El ADR de SQLite vive en el submódulo de la API. Una decisión que cruza los dos repositorios se registra donde el grupo acuerde, y el otro repositorio la referencia.
 
 Vuelvan a las seis historias. Si el contrato cambió un criterio, actualícenlo con `/work-define` sobre esa US. Una historia en Ready no debería contradecir el `API-XXX`.
 
-Con eso cierra el día 6.
+Con eso cierra la parte de repositorios y diseño.
 
 ---
 
-# Datos de demostración, registro y consulta (1 h 50 min)
+# Datos de demostración, registro y consulta
 
-## Paso 8. Revisar y planificar US-001, US-002 y US-003 (20 min)
+## Paso 8. Revisar y planificar US-001, US-002 y US-003
 
 Lean el contrato, los criterios y las dependencias antes de escribir código. `/work-plan` parte cada historia en tareas por repositorio. No escribe código. Primero muestra el corte y pregunta si materializa planes completos o borradores.
 
@@ -223,22 +223,22 @@ Lean el contrato, los criterios y las dependencias antes de escribir código. `/
 - Planes completos, para poder implementar hoy.
 - Cada tarea con un repositorio concreto: `helpdesk-lite-web` o `helpdesk-lite-api`.
 - El orden: US-002 y US-003 dependen de US-001. Lo que la interfaz necesita de la API queda como dependencia, y un escenario de punta a punta queda al final.
-- Las mismas decisiones del día 6. Si una tarea reabre una laguna, ciérrenla en el contrato y después en la tarea.
+- Las mismas decisiones de diseño. Si una tarea reabre una laguna, ciérrenla en el contrato y después en la tarea.
 
 ### Antes de seguir
 
 - Las tareas de US-001, US-002 y US-003 están en Ready.
 - Ninguna tarea deja el repositorio en «Por definir».
 
-## Paso 9. Entorno y pruebas (10 min)
+## Paso 9. Entorno y pruebas
 
 Preparen los dos submódulos para implementar: dependencias instaladas, forma de arrancar cada uno y una dirección de API que la interfaz pueda usar. Acuerden cómo van a demostrar un error de validación y un listado vacío.
 
-`/work-implement` ejecuta las pruebas de los archivos que toca. La batería completa del repositorio corre después, en `/work-integrate`. Si el día 6 dejaron casos de prueba documentados, este paso los tiene en cuenta. Si no, las pruebas de la historia se escriben junto al código.
+`/work-implement` ejecuta las pruebas de los archivos que toca. La batería completa del repositorio corre después, en `/work-integrate`. Si en el Paso 5 dejaron casos de prueba documentados, este paso los tiene en cuenta. Si no, las pruebas de la historia se escriben junto al código.
 
 Comprueben que `helpdesk-lite-web` y `helpdesk-lite-api` arrancan antes de agregar comportamiento de HelpDesk Lite.
 
-## Paso 10. Implementar US-001 (25 min)
+## Paso 10. Implementar US-001
 
 ### Llamado
 
@@ -252,7 +252,7 @@ Dentro de `exercise-helpdesk`:
 
 El skill pregunta cómo tratar cambios sin commitear, si hay casos de prueba, si usa worktree y cómo organiza las ramas. US-001 toca los dos submódulos: la rama de cada uno sale del código de ese repositorio, y el `progress.md` vive en el repositorio de especificaciones.
 
-También se detiene entre tareas. Si el grupo quiere recorrer la historia dentro del tiempo, díganlo en la respuesta.
+También se detiene entre tareas. Si el grupo quiere recorrer la historia sin pausas, díganlo en la respuesta.
 
 ### Antes de seguir
 
@@ -262,7 +262,7 @@ También se detiene entre tareas. Si el grupo quiere recorrer la historia dentro
 - Esos datos y los nuevos siguen ahí al reiniciar la API.
 - `progress.md` de US-001 marca en Done solo las tareas terminadas.
 
-## Paso 11. Implementar US-002 (25 min)
+## Paso 11. Implementar US-002
 
 ### Llamado
 
@@ -277,9 +277,9 @@ US-002 depende de US-001. La rama tiene que ver ese código. Si el agente propon
 - Una solicitud válida crea una incidencia con id secuencial, fecha, registrante y estado Open, y la interfaz abre el detalle.
 - La prioridad llega preseleccionada en Media y la categoría no.
 - Un título o una descripción vacíos, solo con espacios, o por encima de 120 y 2000 caracteres, se rechazan con un mensaje y no crean la incidencia.
-- `progress.md` de US-002 está al día.
+- `progress.md` de US-002 está actualizado.
 
-## Paso 12. Implementar US-003 (20 min)
+## Paso 12. Implementar US-003
 
 ### Llamado
 
@@ -296,19 +296,19 @@ US-003 también depende de US-001. La rama de este paso tiene que ver el código
 - Una consulta sin resultados se entiende.
 - Filtros, orden y página se conservan al volver del detalle.
 - Hay estado de carga y de error con reintento.
-- `progress.md` de US-003 está al día.
+- `progress.md` de US-003 está actualizado.
 
-## Paso 13. Contraste con el PRD (10 min)
+## Paso 13. Contraste con el PRD
 
-Ejecuten las pruebas de las tareas cerradas. Anoten cualquier diferencia entre el código y los criterios de US-001, US-002 y US-003. Corrijan las que impidan elegir usuario, registrar o encontrar una incidencia. El resto queda escrito con el estado real, para el día siguiente.
+Ejecuten las pruebas de las tareas cerradas. Anoten cualquier diferencia entre el código y los criterios de US-001, US-002 y US-003. Corrijan las que impidan elegir usuario, registrar o encontrar una incidencia. El resto queda escrito con el estado real, para la parte siguiente.
 
 ---
 
-# Detalle, estados, dashboard y verificación (1 h 50 min)
+# Detalle, estados, dashboard y verificación
 
-## Paso 14. Implementar US-004 (25 min)
+## Paso 14. Implementar US-004
 
-Planifiquen e implementen en el mismo bloque.
+Planifiquen e implementen en el mismo paso.
 
 ### Llamado
 
@@ -330,9 +330,9 @@ US-004 depende de US-001. La rama tiene que ver el listado y el registro ya impl
 - Un id inexistente informa que la incidencia no fue encontrada.
 - Un comentario vacío o de más de 1000 caracteres se rechaza.
 - Los comentarios no se editan ni se eliminan, y el autor es el usuario de demostración activo.
-- `progress.md` de US-004 está al día.
+- `progress.md` de US-004 está actualizado.
 
-## Paso 15. Implementar US-005 (20 min)
+## Paso 15. Implementar US-005
 
 ### Llamado
 
@@ -353,9 +353,9 @@ US-005 depende de US-004. La rama tiene que ver el detalle.
 - Open → In Progress, In Progress → Resolved y Resolved → In Progress se aplican con un clic, sin confirmación, y se ven en el detalle y en el listado.
 - Otra transición, el mismo estado o un estado desactualizado responde con un mensaje y deja el estado anterior.
 - La fecha de resolución se fija al resolver y se borra al reabrir.
-- `progress.md` de US-005 está al día.
+- `progress.md` de US-005 está actualizado.
 
-## Paso 16. Implementar US-006 (15 min)
+## Paso 16. Implementar US-006
 
 ### Llamado
 
@@ -376,9 +376,9 @@ US-006 depende de US-003 y de US-005. La rama tiene que ver el listado y los cam
 - La pantalla muestra el total y las cantidades por estado, al abrir y al pulsar «Actualizar».
 - Cada indicador abre el listado filtrado, y «Total» lo abre sin filtro.
 - Hay estado de error con reintento.
-- `progress.md` de US-006 está al día.
+- `progress.md` de US-006 está actualizado.
 
-## Paso 17. Integrar y comprobar el contrato (20 min)
+## Paso 17. Integrar y comprobar el contrato
 
 `/work-integrate` hace merge de una historia cuando todas sus tareas están en Done, después de tres puertas: `quality-check`, `code-review` y `coverage-verify`. Una tarea en Pending bloquea el merge. El grupo decide si integra cada historia contra `main` o si integra la pila completa desde la última rama, como en un solo repositorio. En multirepo la integración ocurre en cada submódulo que la historia tocó, y el repositorio de especificaciones conserva el `progress.md`.
 
@@ -400,17 +400,17 @@ Además, comprueben el contrato entre repositorios: una operación del `API-XXX`
 
 Arranquen la API y la interfaz y recorran un caso de punta a punta: crear, filtrar, abrir el detalle, comentar, pasar a In Progress y a Resolved, reabrir, y mirar el dashboard.
 
-## Paso 18. Trazabilidad (15 min)
+## Paso 18. Trazabilidad
 
 Revisen en grupo el recorrido de cada criterio del PRD, de AC-001 a AC-008. Para cada uno, señalen la historia, la tarea y la prueba o el recorrido que lo cubre. `/coverage-verify` ya contrastó criterios contra pruebas. Esta revisión mira la cadena completa, desde el PRD hasta el código.
 
 Si un criterio no tiene historia, tarea o prueba, queda dicho en voz alta. Corrijan solo lo que impida la demostración del paso siguiente. El resto se deja con el estado que ya tienen las historias. Una tarea que no está hecha sigue fuera de Done.
 
-## Paso 19. Demostración y cierre (15 min)
+## Paso 19. Demostración y cierre
 
 Demuestren el recorrido de punta a punta con Luis Gómez y los datos del grupo. Después respondan, por escrito y en corto:
 
-- Qué decisión del día 6 tuvieron que cambiar al implementar.
+- Qué decisión de diseño tuvieron que cambiar al implementar.
 - Dónde el resultado se apartó del PRD.
 - Qué cambió al trabajar con dos repositorios respecto del laboratorio 5, que recorría un solo repositorio con las respuestas ya fijadas.
 
