@@ -134,7 +134,7 @@ El SRS está en esta carpeta. La solución es multirepo: repositorio de especifi
 ### Antes de seguir
 
 - `git submodule status` lista los dos submódulos.
-- `.sdd-devkit/settings.json` y `.agents/MEMORY.md` están solo en `exercise-helpdesk`.
+- `.sdd-devkit/settings.json` está solo en `exercise-helpdesk`.
 - Cada raíz tiene su `AGENTS.md` y un `README.md` que dice qué hace ese repositorio.
 - `docs/specs/` sigue en el repositorio de especificaciones.
 - Todavía no hace falta commit. El primer commit llega cuando el grupo lo pida con `/git-commit`.

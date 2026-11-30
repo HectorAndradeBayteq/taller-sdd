@@ -74,7 +74,7 @@ Los servidores MCP vienen declarados en el proyecto base (`.kiro/settings/mcp.js
 
 ### Antes de seguir
 
-- El repositorio tiene `AGENTS.md`, `.agents/MEMORY.md` y `.sdd-devkit/settings.json`.
+- El repositorio tiene `AGENTS.md` y `.sdd-devkit/settings.json`.
 - El stack de pruebas quedó declarado (Katalon Studio) y la compuerta de calidad corre sobre el proyecto base.
 - `.env` existe a partir de `.env.example`, con las credenciales de prueba. No se versiona. `ADO_PAT` y `ADO_TEST_PLAN_ID` se completan en el Paso 5.
 - `npm install` terminó sin errores.

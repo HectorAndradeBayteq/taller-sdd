@@ -204,7 +204,6 @@ Sí, insertarla.
 >
 > - Repositorio: `git init` en esta carpeta, `angular-base` (`upstream/main`) como remoto `upstream`, `docs/` conservado. La rama es `main`.
 > - Punto de partida: código base, sin funcionalidades propias. Por eso no hay descubrimiento de ADR ni cambios en la compuerta de calidad. El proyecto base ya trae sus ADR, sus estándares y la compuerta (`npm run arch`). No se ejecutan pruebas en este paso.
-> - `.agents/MEMORY.md` creado.
 > - `.sdd-devkit/settings.json` con las claves obligatorias.
 > - `.sdd-devkit/.env` añadido al `.gitignore`.
 > - `README.md` titulado QRTransfer, con la descripción del proyecto tras el título.
